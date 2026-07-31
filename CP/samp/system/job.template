@@ -1,0 +1,50 @@
+#!/bin/bash
+#PBS -N shortMDs
+#PBS -l nodes=qcexnod52:ppn=4
+
+#===== Module Section =====
+
+export MODULEPATH=/opt/ohpc/pub/moduledeps/gnu15:/opt/ohpc/pub/modulefiles:/soft/modulefiles
+module() { eval `/usr/bin/modulecmd bash $*`; }
+export -f module
+
+module purge
+module load gnu12/12.2.0
+module load amber/25-mpich
+
+source $AMBERHOME/amber.sh
+
+#===== Molecular Dynamics =====
+
+ScrDir="/scr/${USER}/${PBS_JOBID}-${PBS_JOBNAME}"
+HomeDir=$PBS_O_WORKDIR
+
+mkdir -p $ScrDir
+cd $ScrDir || exit 1
+
+#----- Production Loop -----
+
+input=production.in
+output=production.out
+prmtop=system.prmtop
+restfile=production.ncrst
+trajfile=production.nc
+
+cp $HomeDir/$input $ScrDir
+cp $HomeDir/$prmtop $ScrDir
+
+for WorkDir in $(ls -dv ${HomeDir}/shortMD_*)
+do
+    initfile=$(basename ${WorkDir}/aligned_*.rst7)
+    cp $WorkDir/$initfile $ScrDir
+
+    mpirun -np 4 sander.MPI -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile
+
+    cp $ScrDir/$output $WorkDir
+    cp $ScrDir/$restfile $WorkDir
+    cp $ScrDir/$trajfile $WorkDir
+done
+
+cd $WorkDir || exit 1
+
+exit 0

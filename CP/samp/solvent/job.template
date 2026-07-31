@@ -1,0 +1,80 @@
+#!/bin/bash
+#PBS -N solvation_box
+#PBS -l nodes=qcexnod59:ppn=1
+
+#===== Module Section =====
+
+export MODULEPATH=/opt/ohpc/pub/moduledeps/gnu15:/opt/ohpc/pub/modulefiles:/soft/modulefiles
+module() { eval `/usr/bin/modulecmd bash $*`; }
+export -f module
+
+module purge
+module load gnu12/12.2.0
+module load amber/25-cuda
+
+source $AMBERHOME/amber.sh
+
+export CUDA_VISIBLE_DEVICES=0
+
+#===== Molecular Dynamics =====
+
+ScrDir="/scr/${USER}/${PBS_JOBID}-${PBS_JOBNAME}"
+WorkDir=$PBS_O_WORKDIR
+
+mkdir -p $ScrDir
+cd $ScrDir || exit 1
+
+project="system"
+
+#----- Minimization -----
+
+input=minimization.in
+output=minimization.out
+prmtop="${project}.prmtop"
+initfile="${project}.inpcrd"
+restfile=minimization.ncrst
+trajfile=minimization.nc
+
+cp $WorkDir/$input $ScrDir
+cp $WorkDir/$prmtop $ScrDir
+cp $WorkDir/$initfile $ScrDir
+
+sander -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile -ref $initfile
+
+cp $ScrDir/$output $WorkDir
+cp $ScrDir/$restfile $WorkDir
+
+#----- Heating -----
+
+input=heating.in
+output=heating.out
+initfile=minimization.ncrst
+restfile=heating.ncrst
+trajfile=heating.nc
+
+cp $WorkDir/$input $ScrDir
+
+pmemd.cuda -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile -ref $initfile
+
+cp $ScrDir/$output $WorkDir
+cp $ScrDir/$restfile $WorkDir
+
+#----- Production -----
+
+input=production.in
+output=production.out
+initfile=heating.ncrst
+restfile=production.ncrst
+trajfile=production.nc
+
+cp $WorkDir/$input $ScrDir
+
+pmemd.cuda -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile
+
+cp $ScrDir/$output $WorkDir
+cp $ScrDir/$restfile $WorkDir
+cp $ScrDir/$trajfile $WorkDir
+
+cd $WorkDir || exit 1
+
+exit 0

@@ -1,0 +1,16 @@
+! WB97X-D3 def2-QZVP
+
+%pal
+  nprocs 6
+end
+
+%tddft
+  nroots 10
+  tda false
+  triplets true
+  dosoc true
+end
+
+% pointcharges "@PC@"
+
+* xyzfile 0 1 @XYZ@
