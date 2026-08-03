@@ -1,4 +1,4 @@
-# multispec: condensed phase
+# Multispec: Condensed Phase
 
 This is a version of the `multispec` program used to calculate electronic spectra in condensed phases. The current implementation is optimized for the absorption spectra of aqueous solvated systems.
 
