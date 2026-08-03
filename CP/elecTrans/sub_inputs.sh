@@ -3,6 +3,8 @@
 if [[ $# != 6 ]]
 then
     cat << EOF
+Submit a set of calculations in batches to a node.
+
 Usage: ./gen_inputs.sh {xyzfile} {inpfile} {inc} {fic} {batch} {node}
 Info: xyzfile	Pattern of the xyz files (e.g. g1_<pattern>.xyz)
       inpfile   Pattern of the input files (e.g. g1_<pattern>.inp)

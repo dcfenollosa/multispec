@@ -7,18 +7,17 @@
 ################################################################################
 
 # Module Section
-export MODULEPATH=/opt/ohpc/pub/moduledeps/gnu15:/opt/ohpc/pub/modulefiles:/soft/modulefiles
-module() { eval `/usr/bin/modulecmd bash $*`; }
-export -f module
 
 module purge
-module load orca/6.1.0
+module load orca
 
 # Home Directory
+
 HomeDir=$PBS_O_WORKDIR
 cd $HomeDir
 
 # Job Section
+
 for num in $(seq @XX@ @YY@)
 do
     XYZFILE="g${num}_@XYZ@"
@@ -33,7 +32,6 @@ do
     cp $HomeDir/$INPFILE.inp $ScrDir
 
     $ORCA/orca $INPFILE.inp > $INPFILE.out
-    
+
     cp $ScrDir/$INPFILE.out $HomeDir
-    cd -
 done

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 
-parser = argparse.ArgumentParser(description="Script to generate simple ORCA input files")
+parser = argparse.ArgumentParser(description="Script to generate simple ORCA input files.")
 
 parser.add_argument('inpfile', help="Filename for the ORCA input file")
 parser.add_argument('xyzfile', help="Filename for the XYZ file")

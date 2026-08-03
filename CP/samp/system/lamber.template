@@ -1,16 +1,11 @@
 #!/bin/bash
-#PBS -N shortMDs
-#PBS -l nodes=qcexnod52:ppn=4
+#PBS -N jobname
+#PBS -l nodes=:ppn=
 
 #===== Module Section =====
 
-export MODULEPATH=/opt/ohpc/pub/moduledeps/gnu15:/opt/ohpc/pub/modulefiles:/soft/modulefiles
-module() { eval `/usr/bin/modulecmd bash $*`; }
-export -f module
-
 module purge
-module load gnu12/12.2.0
-module load amber/25-mpich
+module load amber
 
 source $AMBERHOME/amber.sh
 
@@ -38,13 +33,12 @@ do
     initfile=$(basename ${WorkDir}/aligned_*.rst7)
     cp $WorkDir/$initfile $ScrDir
 
-    mpirun -np 4 sander.MPI -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile
+    # Change X by the number of processors available
+    mpirun -np X sander.MPI -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile 
 
     cp $ScrDir/$output $WorkDir
     cp $ScrDir/$restfile $WorkDir
     cp $ScrDir/$trajfile $WorkDir
 done
-
-cd $WorkDir || exit 1
 
 exit 0

@@ -3,6 +3,8 @@
 if [[ $# != 1 ]]
 then
     cat << EOF
+Remove the explicit solvent molecules in the generated structures.
+
 Usage: ./remove_solvent.sh {natoms}
 Info: natoms	Number of atoms of the solute
 EOF

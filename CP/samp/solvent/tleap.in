@@ -1,0 +1,7 @@
+source leaprc.water.tip3p
+source leaprc.gaff2
+mol = loadmol2 easyPARM/COMPLEX_modified.mol2
+loadAmberParams easyPARM/COMPLEX_modified.frcmod
+solvatebox mol TIP3PBOX 20.0
+saveamberparm mol system.prmtop system.inpcrd
+quit

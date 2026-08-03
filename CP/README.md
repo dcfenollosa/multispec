@@ -1,105 +1,114 @@
-# MultispeSol
---------------------------------------------------------------------------------
-Multispec Tool   July 2026
---------------------------------------------------------------------------------
-Program for predicting UV spectra in gas phase, aqueous phase and interface with
-multiconfigurational quantum chemistry
---------------------------------------------------------------------------------
+# multispec: condensed phase
 
+This is a version of the `multispec` program used to calculate electronic spectra in condensed phases. The current implementation is optimized for the absorption spectra of aqueous solvated systems.
 
+## Requirements
 
+The molecular modeling software packages required for this workflow are listed below. The code has been prepared with respect to the specified versions, although previous and future versions may work correctly.
 
+- ORCA (Version 6.1)
+- Amber (Version 24)
+- OpenMolcas (Version 25)
 
---------------------------------------------------------------------------------
-Requirements
---------------------------------------------------------------------------------
+The code repositories listed below implement the remaining steps in the workflow.
 
-This set of scripts requires the following code packages:
-- anhdis
-- gmm-nea
-The calculations necessary to compute the spectrum require the quantum chemistry
-packages ORCA and OpenMolcas. 
-In case of simulating solvent (i.e. water), the program Amber and the code:
-- esayPARM
-are needed.
+- [anhdis](https://github.com/dalcon07-m/AnhDis)
+- [GMM-NEA](https://github.com/lucerlab/GMM-NEA)
+- [easyPARM](https://github.com/Abdelazim-Abdelgawwad/easyPARM)
 
---------------------------------------------------------------------------------
-Installation
---------------------------------------------------------------------------------
+## Setup
 
+The main instructions for installation of each code repository have been explained in the `README` file of the root folder.
 
+Here, we suggest how to setup the workflow each time an electronic spectrum calculation is desired. First, find the folder where the `multispec` repository has been cloned. Then copy the cloned `CP` folder where you want to calculate the electronic spectrum:
+```
+cp -r /path/to/multispec/CP .
+``` 
 
+## Usage
 
+The python scripts can be executed directly (`./file.py`) or by calling the Python interpreter (`python3 file.py`). For further information on each script, use the `-h` option.
 
+The workflow is divided into several stages. The following instructions explain each stage and specifies the folder the scripts are located between brackets.
 
---------------------------------------------------------------------------------
-Usage
---------------------------------------------------------------------------------
+### 1. Structure optimization `[optGeom]`
 
-The python scripts in this package can be executed using `python3 file.py` or 
-`./file.py` if execution permits are given. The scripts may have optional
-settings (see -h for further details).
+- Copy the initial structure file (you may choose to include explicit solvent molecules)
+- Generate an ORCA input file from the template file `orca.inp`:
+  ```
+  gen_input.py inpfile xyzfile
+  ```
 
-The spectra calculation protocol is divided into several stages, each of which
-has its own folder labelled between brackets.
+### 2. Ensemble sampling `[samp]`
 
-1 / Structure optimization [ optGeom ]
---------------------------------------
- - Edit the orca.template file if necessary and run:
-     gen_input.py inpfile xyzfile
+#### 2.1 Solute (Nuclear) sampling `[samp/solute]`
 
-2 / Ensemble sampling [ samp ]
-------------------------------
+- Copy the optimization `.xyz` and `.out` files from `optGeom`
+- Use `anhdis` to generate the nuclear ensemble
+- If the system includes explicit solvent molecules, run:
+  ```
+  remove_solvent.sh natoms
+  ```
 
-2.1 / Solute (Nuclear) sampling [ samp/solute ]
- - Copy the .xyz and .out files from optGeom
- - Use anhdis to generate the nuclear ensemble
- - If the system includes explicit solvent molecules, run:
-     remove_solvent.sh natoms
+#### 2.2 Solvent sampling `[samp/solvent]`
 
-2.2 / Solvent sampling [ samp/solvent ]
- - Copy the .xyz file from optGeom to easyPARM/ (without explicit solvent molecules)
- - Use easyPARM to obtain the .frcmod file for the solute molecule
- - Edit tleap.in if necessary and run:
-     tleap -f tleap.in
- - Copy the .prmtop and .inpcrd from easyPARM/
- - Prepare the system via minimization, heating and production simulations
- - Edit cpptraj.in if necessary and run:
-     cpptraj -i cpptraj.in
+- Copy the optimization `.xyz` file from `optGeom` (excluding explicit solvent molecules)
+- Use `easyPARM` to obtain the `.frcmod` file for the solute molecule
+- Run:
+  ```
+  tleap -f tleap.in
+  ```
+- Perform the simulations of the system (minimization, heating, and production)
+- Run:
+  ```
+  cpptraj -i cpptraj.in
+  ```
 
-2.3 / System sampling [ samp/system ]
- - Copy the g*.xyz files from samp/solute/ensemble
- - Copy the .prmtop and *.rst7 files from samp/solvent
- - Prepare the new combined systems by running:
-     lstrans.py nconf
- - Extract the definitive structure by running:
-     nc2xyz.sh filename
-   
-3 / Vertical electronic transitions [ elecTrans ]
--------------------------------------------------
- - Copy the shortMD_g*/g*xyz files from samp/system
- - Copy the .xyz file from optGeom to orbs/ (without explicit solvent molecules)
- - Select the CAS of the molecule
- - Copy the .Orb file from elecTrans/orbs
- - Modify the molcas_template.inp and run:
-     gen_inputs.sh filename nconf
- - Submit the calculations by modifying the file lopenmolcas and running:
-     sub_inputs.sh
- - Extract the electrnic transition values by running:
-     om2res.py nconf filename spin
+#### 2.3 System sampling `[samp/system]`
 
-4 / Spectrum convolution [ convSpec ]
--------------------------------------
- - Copy the res*.dat files from elecTrans
- - Use GMM-NEA to obtain the convoluted spectrum
+- Copy the ensemble `g*.xyz` files from `samp/solute/ensemble`
+- Copy the `.prmtop` and `*.rst7` files from `samp/solvent`
+- Run:
+  ```
+  lstrans.py nconf
+  ```
+- Run the short simulations for each sample
+- Run:
+  ```
+  nc2xyz.sh xyzfile format
+  ```
 
---------------------------------------------------------------------------------
-Notes
---------------------------------------------------------------------------------
+### 3. Vertical electronic transitions `[elecTrans]`
 
-- Examples for job submitions are given as job.template files.
-- Examples for ORCA inputs are given as .inp files.
-- Examples for Amber inputs are given as .in files.
-- Examples for OpenMolcas inputs are given as .inp files.
-- If explicit solvent molecules are considered, they must be included after the solute in the .xyz file.
-- The number of snapshots of the solvent depends on the values given to trajin in cpptraj.in.
+The electronic transitions can be calculated with OpenMolcas (multiconfigurational wavefunction methods) or ORCA (TD-DFT). Thus, some of the following steps should only be followed in one of the programs.
+
+- Copy the ensemble `g*xyz` files from `samp/system/shortMD_g*`
+- [OpenMolcas] Copy the optimization `.xyz` file from `optGeom` (excluding explicit solvent molecules) to `cas/` and select the Complete Active Space (CAS)
+- Modify the input template file (`orca.inp` or `molcas.inp`) and run:
+  ```
+  gen_inputs.sh nconf format xyzfile inpfile
+  ```
+- Modify the job submission file (`lorca` or `lmolcas`) and run:
+  ```
+  sub_inputs.sh xyzfile inpfile inc fic batch node
+  ```
+- Extract the electronic transition values by running:
+  ```
+  molcas2res.py nconf filename spin
+  orca2res.py nconf filename spin
+  ```
+
+### 4. Spectrum convolution `[convSpec]`
+
+- Copy the `res*.dat` files from `elecTrans`
+- Use `GMM-NEA` to obtain the convoluted spectrum
+
+## Notes
+
+Examples of PBS/Torque job sumbmission for ORCA, Amber, and OpenMolcas are provided in the `lorca.template`, `lamber.template`, and `lmolcas.template` files, respectively. Job submission files without the `.template` suffix are used automatically in the workflow and should be modified, if necessary.
+
+Example input files for ORCA and OpenMolcas are provided in the `orca.inp.template` and `molcas.inp.template`, respectively. Input files without the `.template` suffix are used auromatically in the workflow and should be modified, if necessary. The Amber input files (`minimization.in`, `heating.in`, and `production.in`) are included into the workflow and should be modified to change the conditions of the simulations.
+
+The `tleap.in` and `cpptraj.in` files can also be modified, if necessary. The number of solvent snapshots is obtained via `cpptraj.in`, and the system should be allowed to relax, for around 0.4 ns, before selecting the snapshots.
+
+In the cases where the optimization include explicit solvent molecules, the atoms of the solute must be listed before the solvent atoms.

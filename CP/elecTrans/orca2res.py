@@ -24,7 +24,11 @@ for n in np.arange(nconf):
     with open(f"g{n+1}_{filename}.out", "r") as f:
         text = f.read()
 
-    section = re.search(vee_section, text).group(1)
+    try:
+        section = re.search(vee_section, text).group(1)
+    except AttributeError:
+        print("Section not found. Check the spin option.")
+        exit
     energy, tdm = zip(*re.findall(vee_pattern, section))
     energy = np.array(energy, dtype=float)
     tdm = np.array(tdm, dtype=float)

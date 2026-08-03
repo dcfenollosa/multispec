@@ -3,10 +3,10 @@
 #PBS -l nodes=:ppn=
 
 module purge
-module load orca/6.1.0
+module load orca
 
-XYZ=""
-FILE=""
+XYZ=""  # Filename of the initial struture file
+FILE=""  # Filename of the generated input file
 
 # Home Directory
 HomeDir=$PBS_O_WORKDIR
