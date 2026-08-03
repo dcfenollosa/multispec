@@ -1,6 +1,6 @@
 #!/bin/bash
 #PBS -N @INP@_@XX@_@YY@
-#PBS -l nodes=@ZZ@:ppn=2
+#PBS -l nodes=@ZZ@:ppn=
 
 ################################################################################
 # OpenMolcas Version v26.06 13-g0281f2c7f
@@ -13,7 +13,7 @@ module load openmolcas
 
 # OpenMolcas Variables
 
-export MOLCAS_NPROCS=2
+export MOLCAS_NPROCS=
 export MOLCAS_PRINT=3
 export MOLCAS_MEM=16000
 export MOLCAS_OUTPUT=WORKDIR

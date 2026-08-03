@@ -2,7 +2,7 @@
   RICD
   expert
   Coord=$HomeDir/formaldehyde.xyz
-  Group=full
+  Group=nosymm
   Basis=ANO-L-VTZP
 
 &seward

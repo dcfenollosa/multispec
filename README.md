@@ -1,17 +1,41 @@
-# multispec
+# Multispec
 
-Software for predicting electronic spectra with multiconfigurational quantum chemistry and nuclear ensemble approaches. 
-There are two options:
-- [GP] Gas phase absorption spectroscopy. It includes:
-  - Ground and excited state absorption spectra
-  - Espontaneous emission
-  - Stimulated emission
-  - Transient absorption spectrum
-- [CP] Molar extinction coefficients of chromophores in condensed phases (in solution, at interfaces or surfaces, embeded in proteins or nucleic acids, etc.)
+Tool for predicting electronic spectra (ground and excited-state absorption, spontaneous and stimulated emision, transient absorption) using nuclear ensemble approaches. The electronic transitions are calculated via multiconfigurational quantum chemistry or Time-Dependent Density Functional Theory. This software can be used for both gas and condensed phases.
 
-## References
-1) Sebastian P. Sitkiewicz, Daniel Rivero, Josep M. Oliva-Enrich, Alfonso Saiz-Lopez, and Daniel Roca-Sanjuán*, ["Ab initio quantum-chemical computations of the absorption cross sections of HgX2 and HgXY (X, Y = Cl, Br, and I): molecules of interest in the Earth's atmosphere"](https://pubs.rsc.org/en/content/articlehtml/2018/cp/c8cp06160b), Phys. Chem. Chem. Phys. 2019, 21, 455-467
-2) Ana Borrego-Sánchez, Madjid Zemmouche, Javier Carmona-García, Antonio Francés-Monerris, Pep Mulet, Isabelle Navizet, and Daniel Roca-Sanjuán*, ["Multiconfigurational Quantum Chemistry Determinations of Absorption Cross Sections (σ) in the Gas Phase and Molar Extinction Coefficients (ε) in Aqueous Solution and Air–Water Interface"](https://pubs.acs.org/doi/abs/10.1021/acs.jctc.0c01083), J. Chem. Theory Comput. 2021, 17, 6, 3571–3582
+## Requirements
 
-### Authors
-Sebastian P. Sitkiewicz, Ana Borrego-Sánchez, Luis Cerdán, Javier Carmona, David Catalán-Fenollosa, David Macias Pinilla, Daniel Roca-Sanjuán 
+The molecular modeling software packages required for this workflow are listed below. The code has been prepared with respect to the specified versions, although previous and future versions may work correctly.
+
+- ORCA (Version 6.1)
+- Amber (Version 24)
+- OpenMolcas (Version 25)
+
+The code repositories listed below implement the remaining steps in the workflow.
+
+- [anhdis](https://github.com/dalcon07-m/AnhDis)
+- [GMM-NEA](https://github.com/lucerlab/GMM-NEA)
+- [easyPARM](https://github.com/Abdelazim-Abdelgawwad/easyPARM)
+
+## Setup
+
+The recommended setup of Multispec follows these steps:
+- Clone the repositories:
+```
+git clone https://github.com/qcexval/multispec.git
+git clone https://github.com/dalcon07-m/AnhDis.git
+git clone https://github.com/lucerlab/GMM-NEA.git
+git clone https://github.com/Abdelazim-Abdelgawwad/easyPARM.git
+````
+- Copy the additional repositories into the multispec workflow:
+```
+cp AnhDis/* multispec/GP/samp
+cp Anhdis/* multispec/CP/samp/solute
+cp GMM-NEA/* multispec/GP/convSpec
+cp GMM-NEA/* multispec/CP/convSpec
+cp -r easyPARM multispec/CP/samp/solvent
+``` 
+- Configure the job submission and input templates to your preferences.
+- Move the `multispec` folder to the desired path:
+```
+mv multispec /path/to/multispec
+```

@@ -27,7 +27,7 @@ cp -r /path/to/multispec/CP .
 
 ## Usage
 
-The python scripts can be executed directly (`./file.py`) or by calling the Python interpreter (`python3 file.py`). For further information on each script, use the `-h` option.
+The python scripts can be executed directly (`./file.py`) or by calling the Python interpreter (`python3 file.py`). For further information on each script, use the `-h` option. The bash scripts can be executed directly (`./file.sh`) without arguments to display further information.
 
 The workflow is divided into several stages. The following instructions explain each stage and specifies the folder the scripts are located between brackets.
 

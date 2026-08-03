@@ -1,0 +1,26 @@
+&gateway
+  RICD
+  expert
+  Coord=$HomeDir/formaldehyde.xyz
+  Group=nosymm
+  Basis=ANO-L-VTZP
+
+&seward
+
+&scf
+  charge=0
+
+>> COPY $Project.scf.molden $HomeDir/
+
+&rasscf
+  symmetry=1
+  spin=1
+  charge=0
+  ciroot=1 1 1
+  lumorb
+
+&caspt2
+  frozen=0
+  prop
+
+>> COPY $Project.caspt2.molden $HomeDir/

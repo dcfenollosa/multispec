@@ -15,7 +15,7 @@ spin = args.spin
 
 if spin == "SF":
     vee_section = re.compile(r"^\s+ABSORPTION SPECTRUM VIA TRANSITION ELECTRIC DIPOLE MOMENTS(.*?)ABSORPTION SPECTRUM VIA TRANSITION VELOCITY DIPOLE MOMENTS", re.MULTILINE | re.DOTALL)
-else:
+elif spin == "SO":
     vee_section = re.compile(r"^\s+SOC CORRECTED ABSORPTION SPECTRUM VIA TRANSITION ELECTRIC DIPOLE MOMENTS(.*?)SOC CORRECTED ABSORPTION SPECTRUM VIA TRANSITION VELOCITY DIPOLE MOMENTS", re.MULTILINE | re.DOTALL)
 
 vee_pattern  = re.compile(r"^\s+\S+\s+->\s+\S+\s+(\d+\.\d+)(?:\s+\d+\.\d+){2}\s+(\d+\.\d+)(?:\s+[+-]?\d+\.\d+){4}$", re.MULTILINE)
