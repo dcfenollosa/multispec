@@ -22,7 +22,7 @@ sub_keywords = {
     "@XYZFILE@": args.xyzfile,
 }
 
-with open("orca_template.inp", "r") as f:
+with open("orca.inp", "r") as f:
     text = f.read()
 
 with open(args.inpfile, "w") as f:

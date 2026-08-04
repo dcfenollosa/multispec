@@ -14,7 +14,7 @@ sub_keywords = { "@XYZ@": f"g{n+1}_{args.xyzfile}.xyz" }
 
 format = args.format.lower()
 if format == "orca":
-    with open("orca_template.inp", "r") as f:
+    with open("orca.inp", "r") as f:
         template = f.read()
     for n in range(args.nconf):
         filename = f"g{n+1}_{args.inpfile}.inp"
@@ -25,7 +25,7 @@ if format == "orca":
             f.write(text)
 
 if format == "molcas":
-    with open("molcas_template.inp", "r") as f:
+    with open("molcas.inp", "r") as f:
         template = f.read()
     for n in range(args.nconf):
         filename = f"g{n+1}_{args.inpfile}.inp"

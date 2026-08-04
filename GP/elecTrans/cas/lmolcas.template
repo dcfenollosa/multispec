@@ -1,33 +1,32 @@
 #!/bin/bash
-#PBS -N orbs_formaldehyde
-#PBS -l nodes=qcexnod53:ppn=1
+#PBS -N jobname
+#PBS -l nodes=:ppn=
 
 ################################################################################
-# OpenMolcas Version: v26.06 13-g0281f2c7f
-# Multi-Processor Version
+# OpenMolcas Version v26.06 13-g0281f2c7f
 ################################################################################
 
 # Module Section
-export MODULEPATH=/opt/ohpc/pub/moduledeps/gnu15:/opt/ohpc/pub/modulefiles:/soft/modulefiles
-module() { eval `/usr/bin/modulecmd bash $*`; }
-export -f module
 
 module purge
 module load openmolcas/qcmaquis
 
 # Folder Variables
-export Project="pt2orb"
+
+export Project=""
 export TempDir=/scr/${PBS_O_LOGNAME}/${PBS_JOBID}_${Project}
 export WorkDir=$TempDir/Work
 export HomeDir=$PBS_O_WORKDIR
 
 # OpenMolcas Variables
+
 export MOLCAS_NPROCS=1
 export MOLCAS_PRINT=3
 export MOLCAS_MEM=4000
 export MOLCAS_OUTPUT=WORKDIR
 
 # Job Section
+
 rm -rf $TempDir
 mkdir -p $WorkDir
 cd $WorkDir

@@ -39,3 +39,8 @@ cp -r easyPARM multispec/CP/samp/solvent
 ```
 mv multispec /path/to/multispec
 ```
+- Then, each time multispec is needed, you can copy the workflow with your default configuration with:
+```
+cp -r /path/to/multispec/GP multispec
+cp -r /path/to/multispec/CP multispecsol
+```
