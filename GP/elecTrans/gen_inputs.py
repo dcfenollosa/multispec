@@ -10,14 +10,13 @@ parser.add_argument('inpfile', help="Filename for the input files (e.g. g1_<inpf
 
 args = parser.parse_args()
 
-sub_keywords = { "@XYZ@": f"g{n+1}_{args.xyzfile}.xyz" }
-
 format = args.format.lower()
 if format == "orca":
     with open("orca.inp", "r") as f:
         template = f.read()
     for n in range(args.nconf):
         filename = f"g{n+1}_{args.inpfile}.inp"
+        sub_keywords = { "@XYZ@": f"g{n+1}_{args.xyzfile}.xyz" }
         text = template
         with open(filename, "w") as f:
             for key, value in sub_keywords.items():
@@ -29,6 +28,7 @@ if format == "molcas":
         template = f.read()
     for n in range(args.nconf):
         filename = f"g{n+1}_{args.inpfile}.inp"
+        sub_keywords = { "@XYZ@": f"g{n+1}_{args.xyzfile}.xyz" }
         text = template
         with open(filename, "w") as f:
             for key, value in sub_keywords.items():

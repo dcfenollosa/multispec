@@ -16,9 +16,9 @@ args = parser.parse_args()
 sub_keywords = {
     "@METHOD@": args.method,
     "@BASIS@": args.basis,
-    "@NPROCS@": args.procs,
-    "@CHARGE@": args.charge,
-    "@MULTIPLICITY@": args.multiplicity,
+    "@NPROCS@": str(args.procs),
+    "@CHARGE@": str(args.charge),
+    "@MULTIPLICITY@": str(args.multiplicity),
     "@XYZFILE@": args.xyzfile,
 }
 
