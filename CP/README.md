@@ -90,7 +90,7 @@ The electronic transitions can be calculated with OpenMolcas (multiconfiguration
   ```
 - Modify the job submission file (`lorca` or `lmolcas`) and run:
   ```
-  sub_inputs.sh xyzfile inpfile inc fic batch node
+  sub_inputs.sh xyzfile inpfile format inc fic batch node
   ```
 - Extract the electronic transition values by running:
   ```

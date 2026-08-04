@@ -9,7 +9,7 @@
 # Module Section
 
 module purge
-module load openmolcas/qcmaquis
+module load openmolcas
 
 # Folder Variables
 
