@@ -11,7 +11,7 @@ This is a version of the `multispec` program used to calculate electronic spectr
 The molecular modeling software packages required for this workflow are listed below. The code has been prepared with respect to the specified versions, although previous and future versions may work correctly.
 
 - ORCA (Version 6.1)
-- OpenMolcas (Version 25)
+- OpenMolcas (Version 26)
 
 The code repositories listed below implement the remaining steps in the workflow.
 

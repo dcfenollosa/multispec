@@ -26,7 +26,7 @@ git clone https://github.com/dalcon07-m/AnhDis.git
 git clone https://github.com/lucerlab/GMM-NEA.git
 git clone https://github.com/Abdelazim-Abdelgawwad/easyPARM.git
 ````
-- Copy the additional repositories into the multispec workflow:
+- Copy the additional repositories into the multispec workflow (or setup paths for each repository):
 ```
 cp AnhDis/* multispec/GP/samp
 cp Anhdis/* multispec/CP/samp/solute

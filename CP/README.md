@@ -86,9 +86,9 @@ The electronic transitions can be calculated with OpenMolcas (multiconfiguration
 - [OpenMolcas] Copy the optimization `.xyz` file from `optGeom` (excluding explicit solvent molecules) to `cas/` and select the Complete Active Space (CAS)
 - Modify the input template file (`orca.inp` or `molcas.inp`) and run:
   ```
-  gen_inputs.sh nconf format xyzfile inpfile
+  gen_inputs.sh format nconf xyzfile
   ```
-- Modify the job submission file (`lorca` or `lmolcas`) and run:
+- Modify the job submission template (`lorca` or `lmolcas`) and run:
   ```
   sub_inputs.sh xyzfile inpfile format inc fic batch node
   ```
