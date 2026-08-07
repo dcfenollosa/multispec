@@ -8,7 +8,7 @@ The molecular modeling software packages required for this workflow are listed b
 
 - ORCA (Version 6.1)
 - Amber (Version 24)
-- OpenMolcas (Version 25)
+- OpenMolcas (Version 26)
 
 The code repositories listed below implement the remaining steps in the workflow.
 
