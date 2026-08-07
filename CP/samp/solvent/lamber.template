@@ -1,0 +1,67 @@
+#!/bin/bash
+#PBS -N jobname
+#PBS -l nodes=:ppn=
+
+#===== Module Section =====
+
+module purge
+module load amber
+
+export CUDA_VISIBLE_DEVICES=0  # Necessary if pmemd.cuda is used
+
+#===== Molecular Dynamics =====
+
+ScrDir="/scr/${USER}/${PBS_JOBID}-${PBS_JOBNAME}"
+WorkDir=$PBS_O_WORKDIR
+
+mkdir -p $ScrDir
+cd $ScrDir || exit 1
+
+#----- Minimization -----
+
+input=minimization.in
+output=minimization.out
+prmtop=system.prmtop
+initfile=system.inpcrd
+restfile=minimization.ncrst
+trajfile=minimization.nc
+
+cp $WorkDir/$input $ScrDir
+cp $WorkDir/$prmtop $ScrDir
+cp $WorkDir/$initfile $ScrDir
+
+sander -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile -ref $initfile
+
+cp $ScrDir/$output $WorkDir
+cp $ScrDir/$restfile $WorkDir
+
+#----- Heating -----
+
+input=heating.in
+output=heating.out
+initfile=minimization.ncrst
+restfile=heating.ncrst
+trajfile=heating.nc
+
+cp $WorkDir/$input $ScrDir
+
+pmemd.cuda -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile -ref $initfile
+
+cp $ScrDir/$output $WorkDir
+cp $ScrDir/$restfile $WorkDir
+
+#----- Production -----
+
+input=production.in
+output=production.out
+initfile=heating.ncrst
+restfile=production.ncrst
+trajfile=production.nc
+
+cp $WorkDir/$input $ScrDir
+
+pmemd.cuda -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile
+
+cp $ScrDir/$output $WorkDir
+cp $ScrDir/$restfile $WorkDir
+cp $ScrDir/$trajfile $WorkDir

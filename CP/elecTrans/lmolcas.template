@@ -1,0 +1,37 @@
+#!/bin/bash
+#PBS -N @INP@_@XX@_@YY@
+#PBS -l nodes=@ZZ@:ppn=
+
+# Module Section
+
+module purge
+module load openmolcas
+
+# OpenMolcas Variables
+
+export MOLCAS_NPROCS=
+export MOLCAS_PRINT=3
+export MOLCAS_MEM=16000
+export MOLCAS_OUTPUT=WORKDIR
+
+# Home Folder
+
+export HomeDir=$PBS_O_WORKDIR
+cd $HomeDir
+
+# Job Section
+
+for num in $(seq @XX@ @YY@)
+do
+    export Project="g${num}_@INP@"
+    export TempDir=/scr/${PBS_O_LOGNAME}/${PBS_JOBID}_${Project}
+    export WorkDir=$TempDir/Work
+    
+    mkdir -p $WorkDir
+    cd $WorkDir
+    
+    pymolcas $HomeDir/$Project.inp > $TempDir/$Project.log 2> $TempDir/$Project.err
+    
+    cp $TempDir/$Project.log $HomeDir
+    rm -r $Project.*Orb* $Project.*molden*
+done

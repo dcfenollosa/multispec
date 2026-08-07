@@ -1,0 +1,4 @@
+! Opt Freq @METHOD@ @BASIS@
+%pal nprocs @NPROCS@
+     end
+* xyzfile @CHARGE@ @MULTIPLICITY@ @XYZFILE@

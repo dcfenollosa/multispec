@@ -1,0 +1,33 @@
+#!/bin/bash
+#PBS -N @INP@_@XX@_@YY@
+#PBS -l nodes=@ZZ@:ppn=
+
+# Module Section
+
+module purge
+module load orca
+
+# Home Directory
+
+HomeDir=$PBS_O_WORKDIR
+cd $HomeDir
+
+# Job Section
+
+for num in $(seq @XX@ @YY@)
+do
+    XYZFILE="g${num}_@XYZ@"
+    INPFILE="g${num}_@INP@"
+
+    ScrDir="/scr/${PBS_O_LOGNAME}/${PBS_JOBID}_${INPFILE}"
+    mkdir -p $ScrDir
+    cd $ScrDir
+
+    cp $HomeDir/$XYZFILE.xyz $ScrDir
+    cp $HomeDir/$XYZFILE.PC.xyz $ScrDir
+    cp $HomeDir/$INPFILE.inp $ScrDir
+
+    $ORCA/orca $INPFILE.inp > $INPFILE.out
+
+    cp $ScrDir/$INPFILE.out $HomeDir
+done

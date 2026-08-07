@@ -1,0 +1,6 @@
+parm system.prmtop
+trajin production.nc 400 last 6
+autoimage
+trajout solvent_frame.rst7 restart
+trajout solvent_frame.nc 
+run

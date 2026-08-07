@@ -1,0 +1,4 @@
+parm ../system.prmtop
+trajin production.nc lastframe
+autoimage
+trajout production.pdb pdb vdw noter

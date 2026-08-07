@@ -1,0 +1,40 @@
+#!/bin/bash
+#PBS -N jobname
+#PBS -l nodes=:ppn=
+
+#===== Module Section =====
+
+module purge
+module load amber
+
+#===== Molecular Dynamics =====
+
+ScrDir="/scr/${USER}/${PBS_JOBID}-${PBS_JOBNAME}"
+HomeDir=$PBS_O_WORKDIR
+
+mkdir -p $ScrDir
+cd $ScrDir || exit 1
+
+#----- Production Loop -----
+
+input=production.in
+output=production.out
+prmtop=system.prmtop
+restfile=production.ncrst
+trajfile=production.nc
+
+cp $HomeDir/$input $ScrDir
+cp $HomeDir/$prmtop $ScrDir
+
+for WorkDir in $(ls -dv ${HomeDir}/shortMD_*)
+do
+    initfile=$(basename ${WorkDir}/aligned_*.rst7)
+    cp $WorkDir/$initfile $ScrDir
+
+    # Change X by the number of processors available
+    mpirun -np X sander.MPI -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $trajfile 
+
+    cp $ScrDir/$output $WorkDir
+    cp $ScrDir/$restfile $WorkDir
+    cp $ScrDir/$trajfile $WorkDir
+done

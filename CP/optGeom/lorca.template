@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N jobname
+#PBS -l nodes=:ppn=
+
+module purge
+module load orca
+
+XYZ=""  # Filename of the initial struture file
+FILE=""  # Filename of the generated input file
+
+# Home Directory
+HomeDir=$PBS_O_WORKDIR
+
+# Scratch Directory
+ScrDir="/scr/${PBS_O_LOGNAME}/${PBS_JOBID}_${FILE}"
+mkdir -p $ScrDir
+cd $ScrDir
+
+cp $HomeDir/$XYZ.xyz $ScrDir
+cp $HomeDir/$FILE.inp $ScrDir
+
+$ORCA/orca $FILE.inp > $FILE.out
+
+cp $ScrDir/$FILE.out $HomeDir
+cp $ScrDir/$FILE.xyz $HomeDir

@@ -1,0 +1,10 @@
+Minimization with constant volume
+ &cntrl
+ imin=1, ntmin=1, ncyc=2000, maxcyc=5000,
+ irest=0, ntx=1,
+ ntb=1, ntp=0,
+ cut=10.0,
+ ibelly=1, bellymask='!:1'
+ ntwe=0, ntwr=500, ntpr=100, ntwx=100,
+ ioutfm=1, ntxo=2,
+ /
