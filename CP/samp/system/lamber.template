@@ -7,8 +7,6 @@
 module purge
 module load amber
 
-source $AMBERHOME/amber.sh
-
 #===== Molecular Dynamics =====
 
 ScrDir="/scr/${USER}/${PBS_JOBID}-${PBS_JOBNAME}"
@@ -40,5 +38,3 @@ do
     cp $ScrDir/$restfile $WorkDir
     cp $ScrDir/$trajfile $WorkDir
 done
-
-exit 0

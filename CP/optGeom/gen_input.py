@@ -3,8 +3,8 @@ import argparse
 
 parser = argparse.ArgumentParser(description="Script to generate simple ORCA input files.")
 
-parser.add_argument('inpfile', help="Filename for the ORCA input file")
 parser.add_argument('xyzfile', help="Filename for the XYZ file")
+parser.add_argument('-f', '--inpfile', default="orca.inp", help="Filename for the ORCA input file")
 parser.add_argument('-m', '--method', default="WB97X-D3", help="DFT functional or wave function method")
 parser.add_argument('-b', '--basis', default="def2-QZVP", help="Basis set")
 parser.add_argument('-p', '--procs', default=1, type=int, help="Number of processors for parallel calculations")
@@ -22,7 +22,7 @@ sub_keywords = {
     "@XYZFILE@": args.xyzfile,
 }
 
-with open("orca.inp", "r") as f:
+with open("orca.inp.template", "r") as f:
     text = f.read()
 
 with open(args.inpfile, "w") as f:

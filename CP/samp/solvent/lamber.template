@@ -7,9 +7,7 @@
 module purge
 module load amber
 
-source $AMBERHOME/amber.sh
-
-export CUDA_VISIBLE_DEVICES=0
+export CUDA_VISIBLE_DEVICES=0  # Necessary if pmemd.cuda is used
 
 #===== Molecular Dynamics =====
 
@@ -67,5 +65,3 @@ pmemd.cuda -O -i $input -o $output -p $prmtop -c $initfile -r $restfile -x $traj
 cp $ScrDir/$output $WorkDir
 cp $ScrDir/$restfile $WorkDir
 cp $ScrDir/$trajfile $WorkDir
-
-exit 0

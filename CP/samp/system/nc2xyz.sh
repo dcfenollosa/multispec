@@ -5,7 +5,7 @@ then
     cat << EOF
 Extract the last frame of each short simulation and convert it to a point charge field. The format depends on the quantum chemistry package used for later calculations.
 
-Usage: ./nc2xyz.sh {filename}
+Usage: ./nc2xyz.sh {filename} {format}
 Info: filename	Pattern of the xyz file (g1_<filename>.xyz)
       format    Format of the point charge field (orca or molcas)
 EOF

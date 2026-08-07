@@ -26,9 +26,9 @@ batch=$6
 node=$7
 
 if [ $format = "orca" ]; then
-    launcher="lorca"
+    launcher="lorca.template"
 elif [ $format = "molcas" ]; then
-    launcher="lmolcas"
+    launcher="lmolcas.template"
 else
     echo "Error: Unrecognized format option."
     exit 1

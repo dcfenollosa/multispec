@@ -8,13 +8,13 @@ The molecular modeling software packages required for this workflow are listed b
 
 - ORCA (Version 6.1)
 - Amber (Version 24)
-- OpenMolcas (Version 25)
+- OpenMolcas (Version 26)
 
 The code repositories listed below implement the remaining steps in the workflow.
 
 - [anhdis](https://github.com/dalcon07-m/AnhDis)
-- [GMM-NEA](https://github.com/lucerlab/GMM-NEA)
 - [easyPARM](https://github.com/Abdelazim-Abdelgawwad/easyPARM)
+- [GMM-NEA](https://github.com/lucerlab/GMM-NEA)
 
 ## Setup
 
@@ -36,7 +36,7 @@ The workflow is divided into several stages. The following instructions explain 
 - Copy the initial structure file (you may choose to include explicit solvent molecules)
 - Generate an ORCA input file from the template file `orca.inp`:
   ```
-  gen_input.py inpfile xyzfile
+  gen_input.py xyzfile
   ```
 
 ### 2. Ensemble sampling `[samp]`
@@ -72,7 +72,7 @@ The workflow is divided into several stages. The following instructions explain 
   ```
   lstrans.py nconf
   ```
-- Run the short simulations for each sample
+- Run the short simulations for each sample with `lamber`
 - Run:
   ```
   nc2xyz.sh xyzfile format
@@ -105,10 +105,10 @@ The electronic transitions can be calculated with OpenMolcas (multiconfiguration
 
 ## Notes
 
-Examples of PBS/Torque job sumbmission for ORCA, Amber, and OpenMolcas are provided in the `lorca.template`, `lamber.template`, and `lmolcas.template` files, respectively. Job submission files without the `.template` suffix are used automatically in the workflow and should be modified, if necessary.
+PBS/Torque job sumission templates and input file templates for ORCA and OpenMolcas mentioned above have the suffix `.template` (i.e. `lorca.template`, `lmolcas.template`, `orca.inp.template`, and `molcas.inp.template`).
 
-Example input files for ORCA and OpenMolcas are provided in the `orca.inp.template` and `molcas.inp.template`, respectively. Input files without the `.template` suffix are used auromatically in the workflow and should be modified, if necessary. The Amber input files (`minimization.in`, `heating.in`, and `production.in`) are included into the workflow and should be modified to change the conditions of the simulations.
-
-The `tleap.in` and `cpptraj.in` files can also be modified, if necessary. The number of solvent snapshots is obtained via `cpptraj.in`, and the system should be allowed to relax, for around 0.4 ns, before selecting the snapshots.
+PBS/Torque job submission templates for Amber also have the suffix `.template` (i.e. `lamber.template`), but Amber input files do not have this suffix (i.e. `minimization.in`, `heating.in`, and `production.in`).
 
 In the cases where the optimization include explicit solvent molecules, the atoms of the solute must be listed before the solvent atoms.
+
+The `tleap.in` and `cpptraj.in` files can be modified. The number of solvent snapshots is obtained via `cpptraj.in`, and the system should be allowed to relax, for around 0.4 ns, before selecting the snapshots.
