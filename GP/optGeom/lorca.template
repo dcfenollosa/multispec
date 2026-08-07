@@ -23,5 +23,3 @@ $ORCA/orca $FILE.inp > $FILE.out
 
 cp $ScrDir/$FILE.out $HomeDir
 cp $ScrDir/$FILE.xyz $HomeDir
-
-exit 0

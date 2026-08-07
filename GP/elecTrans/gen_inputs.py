@@ -3,16 +3,16 @@ import argparse
 
 parser = argparse.ArgumentParser(description="Script to generate simple ORCA input files")
 
-parser.add_argument('nconf', type=int, help="Number of configurations")
 parser.add_argument('format', choices=["orca", "molcas"], help="Format of the input files")
-parser.add_argument('xyzfile', help="Filename for the XYZ files (e.g. g1_<xyzfile>.xyz)")
-parser.add_argument('inpfile', help="Filename for the input files (e.g. g1_<inpfile>.inp)")
+parser.add_argument('nconf', type=int, help="Number of configurations")
+parser.add_argument('xyzfile', help="Pattern of the XYZ files (e.g. g1_<xyzfile>.xyz)")
+parser.add_argument('-f', '--inpfile', default="elecTrans", help="Pattern of the input files (e.g. g1_<inpfile>.inp)")
 
 args = parser.parse_args()
 
 format = args.format.lower()
 if format == "orca":
-    with open("orca.inp", "r") as f:
+    with open("orca.inp.template", "r") as f:
         template = f.read()
     for n in range(args.nconf):
         filename = f"g{n+1}_{args.inpfile}.inp"
@@ -24,7 +24,7 @@ if format == "orca":
             f.write(text)
 
 if format == "molcas":
-    with open("molcas.inp", "r") as f:
+    with open("molcas.inp.template", "r") as f:
         template = f.read()
     for n in range(args.nconf):
         filename = f"g{n+1}_{args.inpfile}.inp"

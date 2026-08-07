@@ -38,7 +38,7 @@ The workflow is divided into several stages. The following instructions explain 
 - Copy the initial structure file
 - Generate an ORCA input file from the template file `orca.inp`:
   ```
-  gen_input.py inpfile xyzfile
+  gen_input.py xyzfile
   ```
 
 ### 2. Ensemble sampling `[samp]`
@@ -54,9 +54,9 @@ The electronic transitions can be calculated with OpenMolcas (multiconfiguration
 - [OpenMolcas] Copy the optimization `.xyz` file from `optGeom` (excluding explicit solvent molecules) to `cas/` and select the Complete Active Space (CAS)
 - Modify the input template file (`orca.inp` or `molcas.inp`) and run:
   ```
-  gen_inputs.sh nconf format xyzfile inpfile
+  gen_inputs.sh format nconf xyzfile
   ```
-- Modify the job submission file (`lorca` or `lmolcas`) and run:
+- Modify the job submission template (`lorca` or `lmolcas`) and run:
   ```
   sub_inputs.sh xyzfile inpfile format inc fic batch node
   ```
@@ -73,6 +73,4 @@ The electronic transitions can be calculated with OpenMolcas (multiconfiguration
 
 ## Notes
 
-Examples of PBS/Torque job sumbmission for ORCA and OpenMolcas are provided in the `lorca.template` and `lmolcas.template` files, respectively. Job submission files without the `.template` suffix are used automatically in the workflow and should be modified, if necessary.
-
-Example input files for ORCA and OpenMolcas are provided in the `orca.inp.template` and `molcas.inp.template`, respectively. Input files without the `.template` suffix are used auromatically in the workflow and should be modified, if necessary.
+PBS/Torque job sumission templates and input file templates for ORCA and OpenMolcas mentioned above have the suffix `.template` (i.e. `lorca.template`, `lmolcas.template`, `orca.inp.template`, and `molcas.inp.template`).

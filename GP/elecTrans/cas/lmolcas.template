@@ -2,10 +2,6 @@
 #PBS -N jobname
 #PBS -l nodes=:ppn=
 
-################################################################################
-# OpenMolcas Version v26.06 13-g0281f2c7f
-################################################################################
-
 # Module Section
 
 module purge
@@ -38,5 +34,3 @@ cp $WorkDir/$Project.scf.molden $HomeDir
 cp $WorkDir/$Project.caspt2.molden $HomeDir
 cp $WorkDir/$Project.ScfOrb $HomeDir
 cp $WorkDir/$Project.Pt2Orb $HomeDir
-
-exit 0
